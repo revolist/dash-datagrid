@@ -239,17 +239,17 @@ instead.
 
 Columns are plain dictionaries. The most common JSON-safe fields are:
 
-| Field | Purpose |
-| --- | --- |
-| `prop` | Required row key |
-| `name` | Header label |
-| `size`, `minSize`, `maxSize` | Width constraints in pixels |
-| `readonly` | Disable editing for this column |
-| `sortable`, `order` | Enable sorting and set `asc` or `desc` order |
-| `filter` | Enable a built-in filter family |
-| `pin` | Use `colPinStart` or `colPinEnd` |
-| `rowDrag` | Add a row-drag handle |
-| `columnType` | Use a preset from `columnTypes` |
+| Field                        | Purpose                                      |
+| ---------------------------- | -------------------------------------------- |
+| `prop`                       | Required row key                             |
+| `name`                       | Header label                                 |
+| `size`, `minSize`, `maxSize` | Width constraints in pixels                  |
+| `readonly`                   | Disable editing for this column              |
+| `sortable`, `order`          | Enable sorting and set `asc` or `desc` order |
+| `filter`                     | Enable a built-in filter family              |
+| `pin`                        | Use `colPinStart` or `colPinEnd`             |
+| `rowDrag`                    | Add a row-drag handle                        |
+| `columnType`                 | Use a preset from `columnTypes`              |
 
 ```python
 columns = [
@@ -464,15 +464,15 @@ canonical catalog of event names, payload types, and descriptions. The
 [RevoGrid component API](https://rv-grid.com/guide/api/revoGrid) documents the
 complete Core property, event, and method surface.
 
-| Dash property | When it updates | Typical `detail` |
-| --- | --- | --- |
-| `afteredit` | A cell or selected range changes | Compact delta or range data |
-| `afterfocus` | Focus rendering completes | Focused cell/range |
-| `headerclick` | A header is clicked | JSON-safe column definition |
-| `roworderchanged` | A row reorder is requested | `from`, `to` |
-| `aftersortingapply` | Sorting finishes | Final sorting state |
-| `beforefilterapply` | Filtering is about to apply | Filter `collection` |
-| `aftercolumnresize` | Column resizing finishes | Resized columns by index |
+| Dash property       | When it updates                  | Typical `detail`            |
+| ------------------- | -------------------------------- | --------------------------- |
+| `afteredit`         | A cell or selected range changes | Compact delta or range data |
+| `afterfocus`        | Focus rendering completes        | Focused cell/range          |
+| `headerclick`       | A header is clicked              | JSON-safe column definition |
+| `roworderchanged`   | A row reorder is requested       | `from`, `to`                |
+| `aftersortingapply` | Sorting finishes                 | Final sorting state         |
+| `beforefilterapply` | Filtering is about to apply      | Filter `collection`         |
+| `aftercolumnresize` | Column resizing finishes         | Resized columns by index    |
 
 Every named and generic callback value has this envelope:
 
@@ -648,70 +648,70 @@ This is the complete public property surface generated for
 
 ### Dash host and event bridge
 
-| Property | Python shape | Purpose |
-| --- | --- | --- |
-| `id` | `str` or Dash pattern ID | Component identifier |
-| `className` | `str` | CSS class on the Dash host |
-| `style` | `dict` | Inline host style; normally include a height |
-| Every public Core event name | `dict` | Latest JSON-safe event envelope; generated automatically from Stencil metadata |
-| `eventListeners` | `list[str]` | Additional generated or runtime event names to activate |
-| `eventData` | `dict` | Latest generic event envelope |
-| `syncSourceOnEdit` | `bool`, default `False` | Also update full Dash `source` after edits |
+| Property                     | Python shape             | Purpose                                                                        |
+| ---------------------------- | ------------------------ | ------------------------------------------------------------------------------ |
+| `id`                         | `str` or Dash pattern ID | Component identifier                                                           |
+| `className`                  | `str`                    | CSS class on the Dash host                                                     |
+| `style`                      | `dict`                   | Inline host style; normally include a height                                   |
+| Every public Core event name | `dict`                   | Latest JSON-safe event envelope; generated automatically from Stencil metadata |
+| `eventListeners`             | `list[str]`              | Additional generated or runtime event names to activate                        |
+| `eventData`                  | `dict`                   | Latest generic event envelope                                                  |
+| `syncSourceOnEdit`           | `bool`, default `False`  | Also update full Dash `source` after edits                                     |
 
 ### Core data and schema
 
-| Property | Python shape | Purpose | Documentation |
-| --- | --- | --- | --- |
-| `columns` | `list[dict]` | Regular/grouped column definitions | [Columns](https://rv-grid.com/guide/column) |
-| `source` | `list[dict]` | Main row source | [Rows](https://rv-grid.com/guide/row) |
-| `pinnedTopSource` | `list[dict]` | Top pinned rows | [Pinned Rows](https://rv-grid.com/guide/row/pin) |
-| `pinnedBottomSource` | `list[dict]` | Bottom pinned rows | [Pinned Rows](https://rv-grid.com/guide/row/pin) |
-| `columnTypes` | `dict` | Named JSON-safe column presets | [Column Types](https://rv-grid.com/guide/column/types) |
-| `rowDefinitions` | `list[dict]` | Per-row sizes | [`RowDefinition`](https://rv-grid.com/guide/types/TypeAlias.RowDefinition) |
-| `additionalData` | `dict` | Extra plain JSON context | [Advanced Configuration](https://rv-grid.com/guide/advanced-configuration#additionaldata) |
+| Property             | Python shape | Purpose                            | Documentation                                                                             |
+| -------------------- | ------------ | ---------------------------------- | ----------------------------------------------------------------------------------------- |
+| `columns`            | `list[dict]` | Regular/grouped column definitions | [Columns](https://rv-grid.com/guide/column)                                               |
+| `source`             | `list[dict]` | Main row source                    | [Rows](https://rv-grid.com/guide/row)                                                     |
+| `pinnedTopSource`    | `list[dict]` | Top pinned rows                    | [Pinned Rows](https://rv-grid.com/guide/row/pin)                                          |
+| `pinnedBottomSource` | `list[dict]` | Bottom pinned rows                 | [Pinned Rows](https://rv-grid.com/guide/row/pin)                                          |
+| `columnTypes`        | `dict`       | Named JSON-safe column presets     | [Column Types](https://rv-grid.com/guide/column/types)                                    |
+| `rowDefinitions`     | `list[dict]` | Per-row sizes                      | [`RowDefinition`](https://rv-grid.com/guide/types/TypeAlias.RowDefinition)                |
+| `additionalData`     | `dict`       | Extra plain JSON context           | [Advanced Configuration](https://rv-grid.com/guide/advanced-configuration#additionaldata) |
 
 ### Core layout and interaction
 
-| Property | Python shape | Purpose | Documentation |
-| --- | --- | --- | --- |
-| `rowHeaders` | `bool` or `dict` | Row numbers or JSON-safe header options | [Row Headers](https://rv-grid.com/guide/row/headers) |
-| `colSize` | number | Default column width | [Grid Size](https://rv-grid.com/guide/grid.size) |
-| `rowSize` | number | Default row height | [Row Height](https://rv-grid.com/guide/row/height) |
-| `rowClass` | `str` | Row field containing its CSS class | [Rows](https://rv-grid.com/guide/row#row-class-binding) |
-| `resize` | `bool` | Allow column resizing | [Column Resize](https://rv-grid.com/guide/column/resize) |
-| `autoSizeColumn` | `bool` or `dict` | Automatic column sizing | [Column Autosize](https://rv-grid.com/guide/column/autosize) |
-| `stretch` | `bool` or `str` | Fill remaining horizontal space | [Column Stretch](https://rv-grid.com/guide/column/stretch) |
-| `readonly` | `bool` | Make the complete grid read-only | [Editing](https://rv-grid.com/guide/editing) |
-| `applyOnClose` | `bool` | Apply an editor value on close | [Editing](https://rv-grid.com/guide/editing) |
-| `range` | `bool` | Enable range selection | [Selection API](https://rv-grid.com/guide/api/selectionFocus) |
-| `useClipboard` | `bool` or `dict` | Clipboard behavior | [Clipboard](https://rv-grid.com/guide/clipboard) |
-| `canFocus` | `bool` | Allow grid cell focus | [Advanced Configuration](https://rv-grid.com/guide/advanced-configuration#canfocus) |
-| `canMoveColumns` | `bool` | Enable column movement | [Column Ordering](https://rv-grid.com/guide/column/order) |
-| `canDrag` | `bool` | Allow native drag-and-drop | [Row Ordering](https://rv-grid.com/guide/row/order) |
+| Property         | Python shape     | Purpose                                 | Documentation                                                                       |
+| ---------------- | ---------------- | --------------------------------------- | ----------------------------------------------------------------------------------- |
+| `rowHeaders`     | `bool` or `dict` | Row numbers or JSON-safe header options | [Row Headers](https://rv-grid.com/guide/row/headers)                                |
+| `colSize`        | number           | Default column width                    | [Grid Size](https://rv-grid.com/guide/grid.size)                                    |
+| `rowSize`        | number           | Default row height                      | [Row Height](https://rv-grid.com/guide/row/height)                                  |
+| `rowClass`       | `str`            | Row field containing its CSS class      | [Rows](https://rv-grid.com/guide/row#row-class-binding)                             |
+| `resize`         | `bool`           | Allow column resizing                   | [Column Resize](https://rv-grid.com/guide/column/resize)                            |
+| `autoSizeColumn` | `bool` or `dict` | Automatic column sizing                 | [Column Autosize](https://rv-grid.com/guide/column/autosize)                        |
+| `stretch`        | `bool` or `str`  | Fill remaining horizontal space         | [Column Stretch](https://rv-grid.com/guide/column/stretch)                          |
+| `readonly`       | `bool`           | Make the complete grid read-only        | [Editing](https://rv-grid.com/guide/editing)                                        |
+| `applyOnClose`   | `bool`           | Apply an editor value on close          | [Editing](https://rv-grid.com/guide/editing)                                        |
+| `range`          | `bool`           | Enable range selection                  | [Selection API](https://rv-grid.com/guide/api/selectionFocus)                       |
+| `useClipboard`   | `bool` or `dict` | Clipboard behavior                      | [Clipboard](https://rv-grid.com/guide/clipboard)                                    |
+| `canFocus`       | `bool`           | Allow grid cell focus                   | [Advanced Configuration](https://rv-grid.com/guide/advanced-configuration#canfocus) |
+| `canMoveColumns` | `bool`           | Enable column movement                  | [Column Ordering](https://rv-grid.com/guide/column/order)                           |
+| `canDrag`        | `bool`           | Allow native drag-and-drop              | [Row Ordering](https://rv-grid.com/guide/row/order)                                 |
 
 ### Core data features
 
-| Property | Python shape | Purpose | Documentation |
-| --- | --- | --- | --- |
-| `filter` | `bool` or `dict` | Built-in filtering | [Filtering](https://rv-grid.com/guide/filters) |
-| `sorting` | `dict` | External sorting configuration | [Sorting](https://rv-grid.com/guide/sorting) |
-| `grouping` | `dict` | Core row grouping | [Row Grouping](https://rv-grid.com/guide/row/grouping) |
-| `trimmedRows` | `dict` | Hidden physical main-row indexes | [Rows and Trimming](https://rv-grid.com/guide/row#managing-row-visibility) |
-| `exporting` | `bool` | Enable Core export behavior | [Export Plugin](https://rv-grid.com/guide/export.plugin) |
+| Property      | Python shape     | Purpose                          | Documentation                                                              |
+| ------------- | ---------------- | -------------------------------- | -------------------------------------------------------------------------- |
+| `filter`      | `bool` or `dict` | Built-in filtering               | [Filtering](https://rv-grid.com/guide/filters)                             |
+| `sorting`     | `dict`           | External sorting configuration   | [Sorting](https://rv-grid.com/guide/sorting)                               |
+| `grouping`    | `dict`           | Core row grouping                | [Row Grouping](https://rv-grid.com/guide/row/grouping)                     |
+| `trimmedRows` | `dict`           | Hidden physical main-row indexes | [Rows and Trimming](https://rv-grid.com/guide/row#managing-row-visibility) |
+| `exporting`   | `bool`           | Enable Core export behavior      | [Export Plugin](https://rv-grid.com/guide/export.plugin)                   |
 
 ### Core rendering and platform
 
-| Property | Python shape | Purpose | Documentation |
-| --- | --- | --- | --- |
-| `theme` | `str` | Theme name | [Themes](https://rv-grid.com/guide/theme) |
-| `accessible` | `bool` | Accessibility behavior | [Accessibility](https://rv-grid.com/guide/wcag) |
-| `rtl` | `bool` | Right-to-left layout | [RTL](https://rv-grid.com/guide/rtl) |
-| `frameSize` | number | Virtualization buffer | [Performance](https://rv-grid.com/guide/performance#framesize) |
-| `disableVirtualX` | `bool` | Disable column virtualization | [Performance](https://rv-grid.com/guide/performance#disablevirtualx) |
-| `disableVirtualY` | `bool` | Disable row virtualization | [Performance](https://rv-grid.com/guide/performance#disablevirtualy) |
-| `virtualX` | `list[str]` | Column dimensions using X virtualization | [Viewports](https://rv-grid.com/guide/viewports) |
-| `noHorizontalScrollTransfer` | `bool` | Do not mirror horizontal viewport scroll | [RevoGrid API](https://rv-grid.com/guide/api/revoGrid) |
-| `hideAttribution` | `bool` | Hide attribution only with the required subscription | [Attribution](https://rv-grid.com/guide/attribution) |
+| Property                     | Python shape | Purpose                                              | Documentation                                                        |
+| ---------------------------- | ------------ | ---------------------------------------------------- | -------------------------------------------------------------------- |
+| `theme`                      | `str`        | Theme name                                           | [Themes](https://rv-grid.com/guide/theme)                            |
+| `accessible`                 | `bool`       | Accessibility behavior                               | [Accessibility](https://rv-grid.com/guide/wcag)                      |
+| `rtl`                        | `bool`       | Right-to-left layout                                 | [RTL](https://rv-grid.com/guide/rtl)                                 |
+| `frameSize`                  | number       | Virtualization buffer                                | [Performance](https://rv-grid.com/guide/performance#framesize)       |
+| `disableVirtualX`            | `bool`       | Disable column virtualization                        | [Performance](https://rv-grid.com/guide/performance#disablevirtualx) |
+| `disableVirtualY`            | `bool`       | Disable row virtualization                           | [Performance](https://rv-grid.com/guide/performance#disablevirtualy) |
+| `virtualX`                   | `list[str]`  | Column dimensions using X virtualization             | [Viewports](https://rv-grid.com/guide/viewports)                     |
+| `noHorizontalScrollTransfer` | `bool`       | Do not mirror horizontal viewport scroll             | [RevoGrid API](https://rv-grid.com/guide/api/revoGrid)               |
+| `hideAttribution`            | `bool`       | Hide attribution only with the required subscription | [Attribution](https://rv-grid.com/guide/attribution)                 |
 
 Use the generated Python documentation locally:
 
@@ -728,13 +728,13 @@ For exact Core defaults and TypeScript types, open the
 
 ### Explicitly excluded Core properties
 
-| Property | Reason |
-| --- | --- |
-| `editors` | Contains editor constructors/classes |
-| `plugins` | Contains plugin classes |
-| `focusTemplate` | Contains a render function |
-| `jobsBeforeRender` | Contains browser promises |
-| `registerVNode` | Contains virtual nodes or render functions |
+| Property           | Reason                                     |
+| ------------------ | ------------------------------------------ |
+| `editors`          | Contains editor constructors/classes       |
+| `plugins`          | Contains plugin classes                    |
+| `focusTemplate`    | Contains a render function                 |
+| `jobsBeforeRender` | Contains browser promises                  |
+| `registerVNode`    | Contains virtual nodes or render functions |
 
 Functions nested inside otherwise supported objects are unsupported too. That
 includes custom cell/header renderers, custom editor constructors, custom
@@ -794,21 +794,21 @@ update `eventData`.
 The Dash component is generated from the Core metadata. These are the
 authoritative API and feature references:
 
-| Area | Documentation |
-| --- | --- |
-| Complete component properties, events, methods | [RevoGrid API](https://rv-grid.com/guide/api/revoGrid) |
-| Complete event names and payloads | [Events API](https://rv-grid.com/guide/api/events) |
-| Event order and lifecycle | [Event Patterns](https://rv-grid.com/guide/events-guide) |
-| Generated TypeScript type index | [Type Reference](https://rv-grid.com/guide/types/README) |
-| Columns | [Column Guide](https://rv-grid.com/guide/column), [`ColumnRegular`](https://rv-grid.com/guide/types/Interface.ColumnRegular), [`ColumnGrouping`](https://rv-grid.com/guide/types/Interface.ColumnGrouping) |
-| Rows | [Row Guide](https://rv-grid.com/guide/row), [Headers](https://rv-grid.com/guide/row/headers), [Height](https://rv-grid.com/guide/row/height), [Pinning](https://rv-grid.com/guide/row/pin), [Ordering](https://rv-grid.com/guide/row/order) |
-| Editing, selection, clipboard | [Editing](https://rv-grid.com/guide/editing), [Selection API](https://rv-grid.com/guide/api/selectionFocus), [Clipboard](https://rv-grid.com/guide/clipboard), [Clipboard API](https://rv-grid.com/guide/api/clipboard) |
-| Filtering, sorting, grouping | [Filtering](https://rv-grid.com/guide/filters), [Sorting](https://rv-grid.com/guide/sorting), [Grouping](https://rv-grid.com/guide/row/grouping) |
-| Sizing and column layout | [Grid Size](https://rv-grid.com/guide/grid.size), [Autosize](https://rv-grid.com/guide/column/autosize), [Resize](https://rv-grid.com/guide/column/resize), [Stretch](https://rv-grid.com/guide/column/stretch), [Pin Columns](https://rv-grid.com/guide/column/pin), [Column Order](https://rv-grid.com/guide/column/order) |
-| Data ownership and remote data | [Data Sync](https://rv-grid.com/guide/data-sync), [Server-side Data](https://rv-grid.com/guide/server-side-data), [Real-time Updates](https://rv-grid.com/guide/realtime-updates) |
-| Virtualization | [Performance](https://rv-grid.com/guide/performance), [Viewports](https://rv-grid.com/guide/viewports) |
-| Platform and appearance | [Themes](https://rv-grid.com/guide/theme), [Accessibility](https://rv-grid.com/guide/wcag), [RTL](https://rv-grid.com/guide/rtl) |
-| Export | [Export Plugin](https://rv-grid.com/guide/export.plugin), [Excel Export](https://rv-grid.com/guide/data-grid-export-excel), [PDF Export](https://rv-grid.com/guide/pdf-export) |
+| Area                                           | Documentation                                                                                                                                                                                                                                                                                                                |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Complete component properties, events, methods | [RevoGrid API](https://rv-grid.com/guide/api/revoGrid)                                                                                                                                                                                                                                                                       |
+| Complete event names and payloads              | [Events API](https://rv-grid.com/guide/api/events)                                                                                                                                                                                                                                                                           |
+| Event order and lifecycle                      | [Event Patterns](https://rv-grid.com/guide/events-guide)                                                                                                                                                                                                                                                                     |
+| Generated TypeScript type index                | [Type Reference](https://rv-grid.com/guide/types/README)                                                                                                                                                                                                                                                                     |
+| Columns                                        | [Column Guide](https://rv-grid.com/guide/column), [`ColumnRegular`](https://rv-grid.com/guide/types/Interface.ColumnRegular), [`ColumnGrouping`](https://rv-grid.com/guide/types/Interface.ColumnGrouping)                                                                                                                   |
+| Rows                                           | [Row Guide](https://rv-grid.com/guide/row), [Headers](https://rv-grid.com/guide/row/headers), [Height](https://rv-grid.com/guide/row/height), [Pinning](https://rv-grid.com/guide/row/pin), [Ordering](https://rv-grid.com/guide/row/order)                                                                                  |
+| Editing, selection, clipboard                  | [Editing](https://rv-grid.com/guide/editing), [Selection API](https://rv-grid.com/guide/api/selectionFocus), [Clipboard](https://rv-grid.com/guide/clipboard), [Clipboard API](https://rv-grid.com/guide/api/clipboard)                                                                                                      |
+| Filtering, sorting, grouping                   | [Filtering](https://rv-grid.com/guide/filters), [Sorting](https://rv-grid.com/guide/sorting), [Grouping](https://rv-grid.com/guide/row/grouping)                                                                                                                                                                             |
+| Sizing and column layout                       | [Grid Size](https://rv-grid.com/guide/grid.size), [Autosize](https://rv-grid.com/guide/column/autosize), [Resize](https://rv-grid.com/guide/column/resize), [Stretch](https://rv-grid.com/guide/column/stretch), [Pin Columns](https://rv-grid.com/guide/column/pin), [Column Order](https://rv-grid.com/guide/column/order) |
+| Data ownership and remote data                 | [Data Sync](https://rv-grid.com/guide/data-sync), [Server-side Data](https://rv-grid.com/guide/server-side-data), [Real-time Updates](https://rv-grid.com/guide/realtime-updates)                                                                                                                                            |
+| Virtualization                                 | [Performance](https://rv-grid.com/guide/performance), [Viewports](https://rv-grid.com/guide/viewports)                                                                                                                                                                                                                       |
+| Platform and appearance                        | [Themes](https://rv-grid.com/guide/theme), [Accessibility](https://rv-grid.com/guide/wcag), [RTL](https://rv-grid.com/guide/rtl)                                                                                                                                                                                             |
+| Export                                         | [Export Plugin](https://rv-grid.com/guide/export.plugin), [Excel Export](https://rv-grid.com/guide/data-grid-export-excel), [PDF Export](https://rv-grid.com/guide/pdf-export)                                                                                                                                               |
 
 Some Core pages include browser-only functions and methods. Use the property
 tables and boundary section above to determine what the Dash package exposes.

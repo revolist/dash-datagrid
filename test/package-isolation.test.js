@@ -12,8 +12,7 @@ const packageRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..',
 );
-const runtimeSpecifier =
-  '@revolist/stencil-dash-output-target/runtime';
+const runtimeSpecifier = '@revolist/stencil-dash-output-target/runtime';
 
 describe('standalone package ownership', () => {
   it('declares the DOM environment used by bridge tests', () => {
@@ -23,9 +22,7 @@ describe('standalone package ownership', () => {
   it('resolves the private bridge runtime inside the Dash package', () => {
     const runtimePath = viteConfig.resolve.alias[runtimeSpecifier];
 
-    expect(runtimePath).toBe(
-      path.join(packageRoot, 'src/lib/runtime.js'),
-    );
+    expect(runtimePath).toBe(path.join(packageRoot, 'src/lib/runtime.js'));
     expect(fs.existsSync(runtimePath)).toBe(true);
   });
 });
