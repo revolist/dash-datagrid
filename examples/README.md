@@ -64,11 +64,11 @@ python app.py
 
 The server accepts these optional environment variables:
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `DASH_HOST` | `127.0.0.1` | Interface on which Dash listens |
-| `DASH_PORT` | `8050` | HTTP port |
-| `DASH_DEBUG` | `1` | Set to `0` to disable debug/reload mode |
+| Variable     | Default     | Purpose                                 |
+| ------------ | ----------- | --------------------------------------- |
+| `DASH_HOST`  | `127.0.0.1` | Interface on which Dash listens         |
+| `DASH_PORT`  | `8050`      | HTTP port                               |
+| `DASH_DEBUG` | `1`         | Set to `0` to disable debug/reload mode |
 
 The complete Dash integration guide is available at
 [rv-grid.com/guide/dash](https://rv-grid.com/guide/dash/).
