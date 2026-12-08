@@ -43,7 +43,7 @@ function serializeValue(value, stack, arrayEntry) {
   stack.add(value);
   try {
     if (Array.isArray(value)) {
-      return value.map(item => {
+      return value.map((item) => {
         const serialized = serializeValue(item, stack, true);
         return serialized === OMIT ? null : serialized;
       });
@@ -182,9 +182,7 @@ export function normalizeEventNames(value) {
     return [];
   }
   return [
-    ...new Set(
-      value.filter(item => typeof item === 'string' && item),
-    ),
+    ...new Set(value.filter((item) => typeof item === 'string' && item)),
   ].sort();
 }
 

@@ -17,7 +17,7 @@ export default defineConfig({
       entry: path.resolve(directory, 'src/lib/index.js'),
       name: 'dash_datagrid',
       formats: ['es', 'umd'],
-      fileName: format =>
+      fileName: (format) =>
         format === 'es' ? 'dash-datagrid.js' : 'dash_datagrid.min.js',
     },
     outDir: path.resolve(directory, 'dash_datagrid'),

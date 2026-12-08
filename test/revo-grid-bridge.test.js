@@ -22,9 +22,8 @@ vi.mock('../src/lib/define-custom-elements.js', () => ({
   },
 }));
 
-const { default: RevoGrid } = await import(
-  '../src/lib/components/RevoGrid.react.js'
-);
+const { default: RevoGrid } =
+  await import('../src/lib/components/RevoGrid.react.js');
 
 let container;
 let root;
@@ -136,8 +135,6 @@ describe('RevoGrid Dash bridge', () => {
     expect(setProps.mock.calls[0][0].eventData.name).toBe(
       'runtimepluginchange',
     );
-    expect(setProps.mock.calls[0][0]).not.toHaveProperty(
-      'runtimepluginchange',
-    );
+    expect(setProps.mock.calls[0][0]).not.toHaveProperty('runtimepluginchange');
   });
 });

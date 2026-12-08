@@ -36,7 +36,7 @@ async function waitForServer(url) {
     } catch {
       // The Dash server is still starting.
     }
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise((resolve) => setTimeout(resolve, 100));
   }
   throw new Error(`Dash server did not start.\n${serverOutput}`);
 }
@@ -57,10 +57,10 @@ test.beforeAll(async () => {
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-  server.stdout.on('data', chunk => {
+  server.stdout.on('data', (chunk) => {
     serverOutput += chunk;
   });
-  server.stderr.on('data', chunk => {
+  server.stderr.on('data', (chunk) => {
     serverOutput += chunk;
   });
   await waitForServer(baseUrl);
@@ -105,9 +105,7 @@ async function expectEvent(page, name, afterSequence = 0) {
   await expect
     .poll(async () => {
       const event = await currentEvent(page, name);
-      return event &&
-        event.name === name &&
-        event.sequence > afterSequence
+      return event && event.name === name && event.sequence > afterSequence
         ? event.name
         : null;
     })
@@ -121,7 +119,7 @@ async function openGrid(page) {
   await expect(grid).toBeVisible();
   await expect
     .poll(() =>
-      grid.evaluate(async element => {
+      grid.evaluate(async (element) => {
         const rows = await element.getVisibleSource();
         return rows.length;
       }),
@@ -140,14 +138,14 @@ test('renders, accepts Python updates, and reports cell and range edits', async 
   page,
 }) => {
   const grid = await openGrid(page);
-  await expect.poll(() => grid.evaluate(element => element.source.length)).toBe(
-    1,
-  );
+  await expect
+    .poll(() => grid.evaluate((element) => element.source.length))
+    .toBe(1);
 
   await page.locator('#replace').click();
-  await expect.poll(() => grid.evaluate(element => element.source.length)).toBe(
-    2,
-  );
+  await expect
+    .poll(() => grid.evaluate((element) => element.source.length))
+    .toBe(2);
   await page
     .locator(
       'revo-grid revogr-viewport-scroll.rgCol:not([row-header]) ' +
@@ -169,21 +167,21 @@ test('renders, accepts Python updates, and reports cell and range edits', async 
   });
   expect(afterEdit.detail).not.toHaveProperty('model');
   await expect
-    .poll(() => grid.evaluate(element => element.source[0].name))
+    .poll(() => grid.evaluate((element) => element.source[0].name))
     .toBe('Katherine');
 
-  await grid.evaluate(element =>
+  await grid.evaluate((element) =>
     element.setCellsFocus({ x: 0, y: 0 }, { x: 1, y: 1 }),
   );
   await expect
-    .poll(() => grid.evaluate(element => element.getSelectedRange()))
+    .poll(() => grid.evaluate((element) => element.getSelectedRange()))
     .toMatchObject({
       x: 0,
       y: 0,
       x1: 1,
       y1: 1,
     });
-  await page.evaluate(text => {
+  await page.evaluate((text) => {
     class DataTransferStub {
       data = {};
       types = [];
@@ -227,14 +225,10 @@ test('renders, accepts Python updates, and reports cell and range edits', async 
     });
     document.dispatchEvent(event);
   }, 'Nia\t11\nOla\t22');
-  const rangeEdit = await expectEvent(
-    page,
-    'afteredit',
-    afterEdit.sequence,
-  );
+  const rangeEdit = await expectEvent(page, 'afteredit', afterEdit.sequence);
   expect(rangeEdit.detail).toHaveProperty('data');
   await expect
-    .poll(() => grid.evaluate(element => element.source))
+    .poll(() => grid.evaluate((element) => element.source))
     .toEqual([
       { name: 'Nia', score: '11' },
       { name: 'Ola', score: '22' },
@@ -318,13 +312,13 @@ test('does not transmit a large source during default edits', async ({
   const grid = await openGrid(page);
   await page.locator('#load-large').click();
   await expect
-    .poll(() => grid.evaluate(element => element.source.length), {
+    .poll(() => grid.evaluate((element) => element.source.length), {
       timeout: 15_000,
     })
     .toBe(10_000);
 
   const editRequests = [];
-  page.on('request', request => {
+  page.on('request', (request) => {
     if (
       request.method() === 'POST' &&
       request.url().includes('/_dash-update-component')
@@ -352,11 +346,11 @@ test('does not transmit a large source during default edits', async ({
     val: 'Edited',
   });
   await expect.poll(() => editRequests.length).toBeGreaterThan(0);
-  expect(Math.max(...editRequests.map(body => body.length))).toBeLessThan(
+  expect(Math.max(...editRequests.map((body) => body.length))).toBeLessThan(
     20_000,
   );
-  expect(editRequests.every(body => !body.includes('"Row 9999"'))).toBe(true);
+  expect(editRequests.every((body) => !body.includes('"Row 9999"'))).toBe(true);
   await expect
-    .poll(() => grid.evaluate(element => element.source.length))
+    .poll(() => grid.evaluate((element) => element.source.length))
     .toBe(10_000);
 });

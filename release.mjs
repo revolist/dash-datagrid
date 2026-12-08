@@ -24,8 +24,7 @@ function updateJson(relativePath) {
 function updatePyproject() {
   const filePath = path.join(directory, 'pyproject.toml');
   const value = fs.readFileSync(filePath, 'utf8');
-  const projectVersion =
-    /(\[project\][\s\S]*?\nversion = ")[^"]+(")/;
+  const projectVersion = /(\[project\][\s\S]*?\nversion = ")[^"]+(")/;
   if (!projectVersion.test(value)) {
     throw new Error('Could not locate [project] version in pyproject.toml');
   }
