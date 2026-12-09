@@ -1,5 +1,5 @@
 {
   "name": "dash_datagrid",
-  "version": "4.32.6",
+  "version": "4.34.0",
   "description": "RevoGrid Core wrapper for Plotly Dash."
 }
