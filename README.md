@@ -22,6 +22,7 @@ Used by some of the largest companies in Europe and the United States.
 
 <p align="center">
   <a href="https://rv-grid.com/guide/dash/">Docs</a> •
+  <a href="#ai-agent-skills">AI Agent Skills</a> •
   <a href="#getting-started">Getting Started</a> •
   <a href="#common-configuration">Configuration</a> •
   <a href="#dash-callbacks-and-revogrid-events">Events</a> •
@@ -79,6 +80,18 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install dash-datagrid
 ```
+
+### AI Agent Skills
+
+For optional coding assistance, install [RevoGrid skills](https://github.com/revolist/skills) with Node.js. The Python app itself does not need Node.js.
+
+```sh
+npx skills add revolist/skills
+```
+
+Ask your agent to use the [Dash property reference](https://rv-grid.com/guide/dash/property-reference) and check the installed Python component before adding callbacks. The JavaScript project inspector reads npm packages.
+
+[Choose a skill](https://rv-grid.com/guide/ai-agents/) · [Connect MCP](https://rv-grid.com/guide/mcp) · [LLM documentation](https://rv-grid.com/guide/ai-agents/llms)
 
 ### Create a grid
 
